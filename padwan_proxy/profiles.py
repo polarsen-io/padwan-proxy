@@ -83,7 +83,7 @@ def expand_profile(args: Sequence[str], command: Callable[..., Any]) -> list[str
             raise CommandError(f"profile {name!r} in {path}: unknown option {key!r}")
         if key in given:
             continue
-        flag = max(opt.keyword_args, key=len)
+        flag: str = max(opt.keyword_args, key=len)
         hint = hints[key]
         if (hint is bool) != isinstance(value, bool) or isinstance(value, (dict, list)):
             raise CommandError(

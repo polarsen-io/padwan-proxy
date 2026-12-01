@@ -43,7 +43,7 @@ module-root = ""
 
 [dependency-groups]
 dev = [
-    "pyright>=1.1.414",
+    "ty>=1.0.0",
     # fake OpenAI backend in tests
     "starlette>=1.10.0",
     "uvicorn>=0.54.0",
@@ -77,6 +77,16 @@ asyncio_mode = "auto"
 markers = [
     "e2e: end-to-end tests requiring a real reasoning backend",
 ]
+
+[tool.ty.src]
+include = ["padwan_proxy"]
+
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.ty.analysis]
+# optional `laya` extra
+allowed-unresolved-imports = ["laya", "laya.*"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]

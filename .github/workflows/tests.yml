@@ -32,9 +32,7 @@ jobs:
         run: uv run ruff format --check padwan_proxy/ tests/
 
       - name: Type check
-        run: uv run pyright padwan_proxy/
-        env:
-          PYRIGHT_PYTHON_GLOBAL_NODE: true
+        run: uv run ty check
 
       - name: Run tests
         run: uv run pytest -vv --cov=padwan_proxy --cov-report=term-missing

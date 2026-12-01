@@ -567,7 +567,7 @@ def build_router(
             with session_context(session):
                 return await _stream(
                     proto,
-                    cast("dict[str, Any]", backend_body),
+                    backend_body,
                     requested_model,
                     target,
                     req_xlate,

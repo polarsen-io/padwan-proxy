@@ -69,7 +69,7 @@ class Laya:
 
 def load(model: str, *, subfolder: str | None = None) -> Laya:
     """Load a Laya checkpoint, downloading weights from Hugging Face on first use."""
-    import laya  # pyright: ignore[reportMissingImports]  # the optional `laya` extra
+    import laya  # the optional `laya` extra
 
     from .approvals import _QUESTION
 
