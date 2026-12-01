@@ -27,7 +27,7 @@ e2e env=".env" *args:
 # Type check
 [group('dev')]
 check:
-    uv run pyright padwan_proxy/
+    uv run ty check
 
 # Lint + format check
 [group('dev')]

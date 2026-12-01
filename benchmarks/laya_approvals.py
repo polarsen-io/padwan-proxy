@@ -305,7 +305,7 @@ def always_ask_metrics(rows: list[Row]) -> dict[str, Any]:
 
 
 def full_state_fits(agent: Any, state: CaseState) -> bool:
-    from laya.common import (  # pyright: ignore[reportMissingImports]
+    from laya.common import (
         build_sequence,
         render_options,
     )
@@ -398,8 +398,8 @@ def run(
 ) -> dict[str, Any]:
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
-    import laya  # pyright: ignore[reportMissingImports]
-    import torch  # pyright: ignore[reportMissingImports]
+    import laya
+    import torch
 
     torch.manual_seed(42)
     torch.set_num_threads(4)
