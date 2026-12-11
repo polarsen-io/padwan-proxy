@@ -12,7 +12,8 @@ dependencies = [
     "padwan-ai>=0.18.0",
     "piou>=0.38.3",
     "gravier>=0.1.0",
-    "orjson>=3.13.0",
+    # orjson extra: shim so padwan-ai/niquests `import orjson` loads meteorjson
+    "meteorjson[orjson]>=3.13.0,<4",
     "msgspec>=0.22.0",
     # --claude-config renders the client settings.json
     "jinja2>=3.1.6",
@@ -37,6 +38,10 @@ padwan-proxy = "padwan_proxy:main"
 [build-system]
 requires = ["uv_build>=0.13.10,<0.13.11"]
 build-backend = "uv_build"
+
+[tool.uv]
+# unpatched orjson CVEs, replaced by meteorjson
+exclude-dependencies = ["orjson"]
 
 [tool.uv.build-backend]
 module-root = ""
