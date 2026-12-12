@@ -51,7 +51,7 @@ dev = [
     "ty>=1.0.0",
     # fake OpenAI backend in tests
     "starlette>=1.10.0",
-    "uvicorn>=0.54.0",
+    "uvicorn>=0.56.0",
     # http client for ASGIBridge tests
     "niquests>=3.21.3",
     "pytest>=9.2.0",
