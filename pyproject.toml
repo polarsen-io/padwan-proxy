@@ -40,6 +40,8 @@ requires = ["uv_build>=0.13.10,<0.13.11"]
 build-backend = "uv_build"
 
 [tool.uv]
+exclude-newer = "3 days"  # keep in sync with Renovate minimumReleaseAge
+exclude-newer-package = { padwan-ai = "1 day", piou = "1 day" }
 # unpatched orjson CVEs, replaced by meteorjson
 exclude-dependencies = ["orjson"]
 
